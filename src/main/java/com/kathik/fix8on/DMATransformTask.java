@@ -22,6 +22,7 @@ public final class DMATransformTask implements Runnable {
         q = q_;
     }
 
+    @Override
     public void run() {
         while (!shutdown) {
             try {
@@ -31,6 +32,8 @@ public final class DMATransformTask implements Runnable {
                 }
             } catch (InterruptedException e) {
                 shutdown = true;
+                // Restore the interrupted status
+                Thread.currentThread().interrupt();
             }
         }
     }
